@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d16">
+  <meta name="description" content="A RegByte reúne ferramentas de desenvolvimento na nuvem, equipamento testado e assistência técnica 24/7 num único ecossistema.">
+  <title>RegByte — Código, Equipamento e Assistência</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d16;
+      --panel: #111827;
+      --panel-soft: #0e1522;
+      --line: #1f2937;
+      --text: #f3f7fc;
+      --muted: #9aa8bb;
+      --dim: #708096;
+      --violet: #a855f7;
+      --violet-bright: #c084fc;
+      --violet-deep: #7c3aed;
+      --magenta: #e879f9;
+      --mono: "DM Mono", "SFMono-Regular", Consolas, monospace;
+      --sans: "Manrope", Inter, ui-sans-serif, system-ui, sans-serif;
+      --wrap: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 15px/1.7 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    body.modal-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    ::selection { background: rgba(168,85,247,.3); color: #fff; }
+    .wrap { width: min(var(--wrap), calc(100% - 48px)); margin-inline: auto; }
+    .mono { font-family: var(--mono); }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      border-bottom: 1px solid rgba(31,41,55,.8);
+      background: rgba(9,13,22,.86);
+      backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .brand { display: inline-flex; align-items: center; flex: 0 0 auto; }
+    .brand-logo { display: block; width: 126px; height: auto; mix-blend-mode: screen; }
+    .nav-links { display: flex; align-items: center; gap: 32px; margin-left: auto; }
+    .nav-links a { position: relative; color: #aab6c7; font-size: 13px; font-weight: 600; transition: color .2s ease; }
+    .nav-links a::after { content: ""; position: absolute; right: 0; bottom: -7px; left: 0; height: 1px; background: linear-gradient(90deg,var(--violet-bright),var(--magenta)); transform: scaleX(0); transform-origin: left; transition: transform .22s ease; }
+    .nav-links a:hover { color: #e9d5ff; }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .footer-links a:hover { color: var(--violet-bright); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .button {
+      border: 1px solid transparent; border-radius: 7px; min-height: 43px; padding: 0 17px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      font-size: 12px; font-weight: 700; letter-spacing: -.01em;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+      cursor: pointer;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: linear-gradient(110deg, var(--violet-deep), #c026d3); color: white; box-shadow: 0 7px 25px rgba(139,92,246,.2); }
+    .button-primary:hover { box-shadow: 0 9px 30px rgba(192,38,211,.3); }
+    .button-ghost { border-color: #263345; background: rgba(17,24,39,.45); color: #d3deeb; }
+    .button-ghost:hover { border-color: #436080; background: #111827; }
+    .button svg { width: 15px; height: 15px; }
+    .menu-toggle { display: none; width: 42px; height: 42px; padding: 0; border: 1px solid var(--line); border-radius: 7px; background: transparent; cursor: pointer; }
+
+    .hero {
+      min-height: 675px; position: relative; overflow: hidden; isolation: isolate;
+      display: flex; align-items: center; border-bottom: 1px solid rgba(31,41,55,.6);
+      background:
+        radial-gradient(ellipse at 50% 37%, rgba(124,58,237,.18), transparent 49%),
+        linear-gradient(180deg, rgba(9,13,22,0) 68%, #090d16 100%);
+    }
+    .hero::before {
+      content: ""; z-index: -2; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(67,93,125,.065) 1px, transparent 1px), linear-gradient(90deg, rgba(67,93,125,.065) 1px, transparent 1px);
+      background-size: 58px 58px; mask-image: linear-gradient(to bottom, black, transparent 91%);
+    }
+    .hero::after {
+      content: ""; position: absolute; z-index: -1; width: 650px; height: 340px; border-radius: 50%;
+      left: 50%; top: 38%; transform: translate(-50%,-50%);
+      background: rgba(139,92,246,.18); filter: blur(100px); pointer-events: none;
+      animation: glow-pulse 10s ease-in-out infinite alternate;
+    }
+    .hero-watermark {
+      position: absolute; z-index: -1; left: 50%; top: 45%; transform: translate(-50%,-50%);
+      width: min(660px, 85vw); height: 360px; display: grid; place-items: center;
+      opacity: .085; pointer-events: none;
+      animation: watermark-breathe 12s ease-in-out infinite alternate;
+    }
+    .hero-watermark img { display: block; width: 100%; height: auto; mix-blend-mode: screen; }
+    .hero-content { text-align: center; width: min(890px, 100%); margin: 0 auto; padding: 88px 0 72px; animation: hero-enter .8s cubic-bezier(.2,.7,.25,1) both; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; padding: 7px 11px; border: 1px solid rgba(192,132,252,.27);
+      border-radius: 5px; background: rgba(36,20,58,.58); color: #e5c7ff; font: 10px/1.4 var(--mono); letter-spacing: .075em;
+    }
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--violet-bright); box-shadow: 0 0 11px var(--violet); }
+    h1 { margin: 27px 0 20px; font-size: clamp(42px, 6.1vw, 72px); font-weight: 700; line-height: 1.095; letter-spacing: -.065em; }
+    h1 .accent { color: var(--violet-bright); background: linear-gradient(100deg,#d8b4fe,#e879f9); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-copy { max-width: 700px; margin: 0 auto; color: #a5b2c4; font-size: 15px; line-height: 1.9; }
+    .hero-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 11px; margin-top: 30px; }
+    .hero-buttons .button { min-height: 48px; padding-inline: 19px; }
+    .trust-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 13px 22px;
+      margin: 64px auto 0; padding-top: 20px; border-top: 1px solid rgba(57,74,96,.46);
+      color: #9baabc; font: 10px/1.5 var(--mono); letter-spacing: -.015em;
+    }
+    .trust-item { display: inline-flex; align-items: center; gap: 8px; }
+    .trust-item svg { width: 14px; height: 14px; color: #63cbab; }
+    .trust-sep { width: 3px; height: 3px; border-radius: 100%; background: #53647b; }
+
+    .section { padding: 108px 0; }
+    .section-header { max-width: 650px; margin: 0 auto 48px; text-align: center; }
+    .section-kicker { color: var(--violet-bright); font: 10px/1.4 var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    h2 { margin: 13px 0 12px; font-size: clamp(30px, 4vw, 43px); line-height: 1.2; letter-spacing: -.055em; font-weight: 700; }
+    .section-header p { color: var(--muted); margin: 0; font-size: 14px; }
+    .branch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .branch-card {
+      position: relative; display: flex; flex-direction: column; min-height: 364px; padding: 25px;
+      border: 1px solid var(--line); border-radius: 9px; background: linear-gradient(150deg, rgba(17,24,39,.97), rgba(13,20,32,.98));
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .branch-card:hover { transform: translateY(-5px); border-color: #7042a6; box-shadow: 0 18px 48px rgba(0,0,0,.24),0 0 26px rgba(139,92,246,.08); }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; }
+    .branch-icon { width: 43px; height: 43px; display: grid; place-items: center; border: 1px solid #49325f; border-radius: 8px; background: #1a1428; color: #d3a6ff; }
+    .branch-icon svg { width: 20px; height: 20px; }
+    .card-index { color: #64748b; font: 10px var(--mono); }
+    .branch-card h3 { margin: 23px 0 8px; font-size: 19px; letter-spacing: -.035em; }
+    .branch-card h3 span { color: #8293a8; font-weight: 500; font-size: 13px; }
+    .branch-card p { margin: 0; color: #9aa8bb; font-size: 12px; line-height: 1.8; }
+    .card-highlight { margin-top: 18px; padding-top: 15px; border-top: 1px solid #202b3b; color: #c1ccda; font-size: 11px; line-height: 1.75; }
+    .card-highlight b { color: #d3a6ff; font-weight: 600; }
+    .card-link { display: inline-flex; align-items: center; gap: 7px; margin-top: auto; padding-top: 23px; color: #d3a6ff; font-size: 11px; font-weight: 700; }
+    .card-link svg { width: 14px; height: 14px; transition: transform .2s ease; }
+    .branch-card:hover .card-link svg { transform: translateX(4px); }
+    .interactive-hint { display: block; color: #68798e; font: 9px var(--mono); margin-top: 5px; }
+
+    .flow-section { padding: 90px 0 103px; background: linear-gradient(180deg, #0b111c, #090d16); border-block: 1px solid rgba(31,41,55,.65); }
+    .flow-section .section-header { margin-bottom: 44px; }
+    .flow-grid { display: grid; grid-template-columns: repeat(3,1fr); position: relative; }
+    .flow-grid::before { content: ""; position: absolute; top: 27px; left: 16.7%; right: 16.7%; height: 1px; background: linear-gradient(90deg,#7c3aed,#d946ef,#7c3aed); opacity: .58; }
+    .flow-step { text-align: center; padding: 0 30px; position: relative; }
+    .flow-number { position: relative; z-index: 1; width: 55px; height: 55px; margin: 0 auto 21px; display: grid; place-items: center; border: 1px solid #7149a0; border-radius: 50%; background: #171225; color: #d8b4fe; font: 12px var(--mono); box-shadow: 0 0 28px rgba(139,92,246,.16); }
+    .flow-step h3 { margin: 0 0 9px; font-size: 15px; letter-spacing: -.025em; }
+    .flow-step p { max-width: 280px; margin: auto; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .flow-step p strong { color: #cbd6e4; font-weight: 600; }
+
+    .infrastructure { padding-top: 108px; }
+    .infra-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+    .infra-card { min-height: 270px; padding: 27px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel-soft); overflow: hidden; position: relative; }
+    .infra-card::after { content: ""; position: absolute; right: -42px; bottom: -100px; width: 230px; height: 230px; border: 1px solid rgba(192,132,252,.16); border-radius: 50%; box-shadow: 0 0 0 25px rgba(192,132,252,.03), 0 0 0 50px rgba(192,132,252,.02); pointer-events: none; }
+    .infra-card:nth-child(2)::after { border-color: rgba(232,121,249,.17); box-shadow: 0 0 0 25px rgba(232,121,249,.03), 0 0 0 50px rgba(232,121,249,.02); }
+    .infra-label { display: inline-flex; align-items: center; gap: 7px; color: #d8b4fe; font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .infra-label svg { width: 14px; height: 14px; }
+    .infra-card h3 { position: relative; z-index: 1; margin: 15px 0 10px; font-size: 19px; letter-spacing: -.04em; }
+    .infra-card p { position: relative; z-index: 1; max-width: 460px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
+    .infra-foot { position: absolute; z-index: 1; bottom: 23px; left: 27px; display: flex; align-items: center; gap: 8px; color: #8594a8; font: 9px var(--mono); }
+    .infra-foot span { width: 6px; height: 6px; border-radius: 50%; background: #35c79b; box-shadow: 0 0 9px rgba(53,199,155,.55); }
+
+    .cta-wrap { padding: 18px 0 95px; }
+    .cta-banner {
+      position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 30px;
+      padding: 43px 48px; border: 1px solid #55367b; border-radius: 10px;
+      background: radial-gradient(ellipse at 75% 0%, rgba(147,51,234,.24), transparent 48%), linear-gradient(110deg,#1a1328,#10131f 70%);
+    }
+    .cta-banner::after { content: ""; position: absolute; right: 15%; top: -160px; width: 350px; height: 350px; border: 1px solid rgba(192,132,252,.15); border-radius: 50%; box-shadow: 0 0 0 32px rgba(192,132,252,.03), 0 0 0 64px rgba(192,132,252,.02); pointer-events: none; }
+    .cta-copy, .cta-actions { position: relative; z-index: 1; }
+    .cta-copy h2 { margin: 0 0 9px; font-size: clamp(25px,3vw,34px); }
+    .cta-copy p { margin: 0; max-width: 600px; color: #a6b4c6; font-size: 12px; }
+    .cta-actions { display: flex; gap: 9px; flex: 0 0 auto; }
+
+    .site-footer { border-top: 1px solid var(--line); background: #080c13; padding: 43px 0 22px; }
+    .footer-main { display: grid; grid-template-columns: 1.65fr 1fr 1fr; gap: 40px; padding-bottom: 38px; }
+    .footer-brand p { max-width: 320px; margin: 15px 0 0; color: #8190a4; font-size: 11px; line-height: 1.85; }
+    .footer-title { margin: 3px 0 13px; color: #d7e0eb; font: 10px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+    .footer-links a { color: #96a4b7; font-size: 11px; transition: color .2s ease; }
+    .status-line { display: flex; align-items: center; gap: 8px; color: #9eacbd; font-size: 11px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #3ac69b; box-shadow: 0 0 10px rgba(58,198,155,.55); }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 15px; padding-top: 17px; border-top: 1px solid #192231; color: #657387; font: 9px var(--mono); }
+
+    .modal-backdrop { position: fixed; z-index: 50; inset: 0; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(3,7,13,.78); backdrop-filter: blur(8px); }
+    .modal-backdrop.is-open { display: flex; }
+    .modal { width: min(510px, 100%); max-height: min(700px, 90vh); overflow: auto; padding: 28px; border: 1px solid #2a3b50; border-radius: 10px; background: #101824; box-shadow: 0 25px 90px rgba(0,0,0,.5); animation: modal-in .18s ease-out; }
+    @keyframes modal-in { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+    .modal h2 { margin: 10px 0 7px; font-size: 25px; }
+    .modal-kicker { color: var(--violet-bright); font: 9px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .modal-close { width: 34px; height: 34px; display: grid; place-items: center; flex: 0 0 auto; border: 1px solid #283647; border-radius: 6px; background: transparent; color: #9caabd; cursor: pointer; }
+    .modal-close:hover { color: white; border-color: #536a84; }
+    .modal-copy { margin: 6px 0 20px; color: #a1afc1; font-size: 12px; line-height: 1.8; }
+    .detail-list { display: grid; gap: 10px; margin: 18px 0 23px; padding: 0; list-style: none; }
+    .detail-list li { display: flex; gap: 10px; color: #c3cedc; font-size: 11px; line-height: 1.6; }
+    .detail-list svg { width: 15px; height: 15px; flex: 0 0 auto; margin-top: 1px; color: #53c9a1; }
+    .modal-form { display: grid; gap: 13px; }
+    .modal-form label { display: grid; gap: 6px; color: #c6d1de; font-size: 10px; font-weight: 700; }
+    .modal-form input, .modal-form textarea { width: 100%; border: 1px solid #29384a; border-radius: 6px; outline: 0; background: #0b121d; color: white; padding: 11px 12px; font-size: 12px; transition: border-color .2s ease; }
+    .modal-form input:focus, .modal-form textarea:focus { border-color: #a855f7; box-shadow: 0 0 0 3px rgba(168,85,247,.12); }
+    .modal-form textarea { min-height: 86px; resize: vertical; }
+    .form-note { min-height: 20px; margin: 0; color: #67d2ac; font-size: 11px; }
+    .form-note.error { color: #f59a9a; }
+    .demo-notice { margin: 9px 0 19px; padding: 11px 12px; border: 1px solid #67478b; border-radius: 6px; background: rgba(124,58,237,.1); color: #dfc5fa; font-size: 10px; line-height: 1.7; }
+
+    @keyframes hero-enter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes glow-pulse { from { opacity: .55; transform: translate(-50%,-50%) scale(.92); } to { opacity: 1; transform: translate(-50%,-50%) scale(1.08); } }
+    @keyframes watermark-breathe { from { opacity: .055; transform: translate(-50%,-50%) scale(.985); } to { opacity: .105; transform: translate(-50%,-50%) scale(1.015); } }
+    .reveal { transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.25,1); transition-delay: var(--reveal-delay, 0ms); }
+    .motion-ready .reveal { opacity: 0; transform: translateY(18px); }
+    .motion-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 20px; }
+      .nav { gap: 18px; }
+      .nav-actions .button { padding-inline: 12px; }
+      .cta-banner { padding: 35px; align-items: flex-start; flex-direction: column; }
+      .footer-main { grid-template-columns: 1.3fr 1fr 1fr; gap: 25px; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: min(var(--wrap), calc(100% - 36px)); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: grid; place-items: center; margin-left: auto; }
+      .menu-toggle svg { width: 19px; height: 19px; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 16px 18px 20px;
+        flex-direction: column; align-items: stretch; gap: 0; border-bottom: 1px solid var(--line);
+        background: rgba(9,13,22,.98);
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-links a { padding: 12px 4px; border-bottom: 1px solid #182231; }
+      .nav-links a:last-child { border-bottom: 0; }
+      .nav-actions { display: none; }
+      .hero { min-height: auto; }
+      .hero-content { padding: 86px 0 48px; }
+      h1 { margin-top: 23px; font-size: clamp(39px, 10.2vw, 59px); }
+      .hero-copy { font-size: 13px; }
+      .trust-strip { margin-top: 48px; gap: 12px 15px; font-size: 9px; }
+      .section { padding: 78px 0; }
+      .section-header { margin-bottom: 33px; }
+      .branch-grid { grid-template-columns: 1fr; gap: 12px; }
+      .branch-card { min-height: 0; padding: 23px; }
+      .card-link { padding-top: 18px; }
+      .flow-section { padding: 78px 0; }
+      .flow-grid { grid-template-columns: 1fr; gap: 30px; }
+      .flow-grid::before { top: 26px; bottom: 27px; left: 50%; right: auto; width: 1px; height: auto; background: linear-gradient(180deg,#7c3aed,#d946ef,#7c3aed); }
+      .flow-step { padding: 0 10px; }
+      .flow-step p { max-width: 360px; }
+      .infrastructure { padding-top: 78px; }
+      .infra-grid { grid-template-columns: 1fr; }
+      .infra-card { min-height: 256px; padding: 23px; }
+      .infra-foot { left: 23px; bottom: 20px; }
+      .cta-wrap { padding: 5px 0 70px; }
+      .cta-banner { padding: 30px 24px; }
+      .cta-actions { flex-wrap: wrap; }
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; gap: 7px; }
+    }
+    @media (max-width: 390px) {
+      .hero-buttons { flex-direction: column; }
+      .hero-buttons .button { width: 100%; }
+      .trust-sep { display: none; }
+      .trust-strip { flex-direction: column; }
+      .cta-actions { width: 100%; }
+      .cta-actions .button { flex: 1 1 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .motion-ready .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Página inicial da RegByte">
+        <img class="brand-logo" src="./RegByte_ Shining Through the Digital Future.png" alt="RegByte — a iluminar o futuro digital">
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="primary-navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav-links" id="primary-navigation" aria-label="Navegação principal">
+        <a href="hub.html">Hub</a><a href="craft.html">Craft</a><a href="care.html">Care</a><a href="#infrastructure">Infraestrutura</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="button button-ghost" type="button" data-signin>Iniciar sessão no Hub</button>
+        <button class="button button-primary" type="button" data-contact="Começar">Começar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h10M8 3l5 5-5 5"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-watermark" aria-hidden="true">
+        <img src="./RegByte_ Shining Through the Digital Future.png" alt="">
+      </div>
+      <div class="wrap hero-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> GRUPO REGBYTE <span aria-hidden="true">•</span> R&amp;B</div>
+        <h1>Código, equipamento e<br><span class="accent">assistência 24/7</span><br>num só ecossistema.</h1>
+        <p class="hero-copy">Aloje repositórios e fluxos de trabalho automatizados na RegByte Hub, equipe o seu espaço com equipamento testado no armazém da RegByte Craft e mantenha-se online com a RegByte Care.</p>
+        <div class="hero-buttons">
+          <a class="button button-primary" href="hub.html">Aceder à RegByte Hub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+          <a class="button button-ghost" href="craft.html">Explorar equipamento Craft <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3v10M3 8l5 5 5-5"/></svg></a>
+        </div>
+        <div class="trust-strip" aria-label="Destaques dos serviços RegByte">
+          <span class="trust-item"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.8 13 4v3.7c0 3-2.2 5.2-5 6.5-2.8-1.3-5-3.5-5-6.5V4l5-2.2Z"/><path d="m5.5 7.7 1.7 1.7 3.4-3.5"/></svg>99,98% de disponibilidade dos servidores</span>
+          <span class="trust-sep"></span>
+          <span class="trust-item"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 5.5 8 2l6 3.5v6L8 15l-6-3.5v-6Z"/><path d="m2.5 5.8 5.5 3.3 5.5-3.3M8 9v5.5"/></svg>Equipamento testado no armazém</span>
+          <span class="trust-sep"></span>
+          <span class="trust-item"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.2v4l2.7 1.5"/></svg>Assistência local e remota, 24/7</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="branches">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="section-kicker">Uma empresa. Três áreas.</span>
+          <h2>Tudo o que a sua tecnologia precisa.</h2>
+          <p>Serviços concebidos para funcionarem melhor em conjunto. Escolha uma área para saber como podemos ajudar.</p>
+        </div>
+        <div class="branch-grid">
+          <article class="branch-card" id="hub">
+            <div class="card-top">
+              <span class="branch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.2-1.5 6.2-6.8a5.3 5.3 0 0 0-1.4-3.7 4.9 4.9 0 0 0-.1-3.7s-1.2-.4-3.9 1.4a13.4 13.4 0 0 0-7.1 0C5.1.8 3.9 1.2 3.9 1.2a4.9 4.9 0 0 0-.1 3.7 5.3 5.3 0 0 0-1.4 3.7c0 5.3 3.2 6.5 6.2 6.8A3.4 3.4 0 0 0 7.7 18v4"/></svg></span>
+              <span class="card-index">01 / PLATAFORMA</span>
+            </div>
+            <h3>RegByte Hub <span>— Código e nuvem</span></h3>
+            <p>Plataforma de desenvolvimento para alojar repositórios de código, colaborar com equipas e executar fluxos de trabalho automatizados nos servidores da RegByte.</p>
+            <div class="card-highlight"><b>Repositórios públicos gratuitos e ilimitados.</b> Os planos Pro e Team incluem repositórios privados, pipelines CI/CD e capacidade de computação dedicada.</div>
+            <a class="card-link branch-detail" href="#hub" data-branch="hub">Explorar RegByte Hub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+            <span class="interactive-hint">CLIQUE PARA VER DETALHES</span>
+          </article>
+          <article class="branch-card" id="craft">
+            <div class="card-top">
+              <span class="branch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8m-4-4v4M7 8h10M7 11h4m-4 3h7"/></svg></span>
+              <span class="card-index">02 / EQUIPAMENTO</span>
+            </div>
+            <h3>RegByte Craft <span>— Equipamento e acessórios</span></h3>
+            <p>Computadores portáteis empresariais, estações de trabalho personalizadas, servidores compactos para alojamento próprio, equipamento de rede e acessórios essenciais.</p>
+            <div class="card-highlight"><b>Montado, comparado em benchmarks e submetido a testes de esforço</b> na área de produção do nosso armazém central antes da expedição.</div>
+            <a class="card-link" href="craft.html">Ver catálogo de equipamento <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+            <span class="interactive-hint">CLIQUE PARA VER DETALHES</span>
+          </article>
+          <article class="branch-card" id="care">
+            <div class="card-top">
+              <span class="branch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M9 12h6m-3-3v6"/></svg></span>
+              <span class="card-index">03 / ASSISTÊNCIA</span>
+            </div>
+            <h3>RegByte Care <span>— Operações 24/7</span></h3>
+            <p>Telemetria contínua dos servidores, gestão de garantias, resolução remota de problemas e assistência técnica presencial.</p>
+            <div class="card-highlight"><b>Alertas automatizados imediatos e resposta de especialistas</b>, com pontos de assistência presencial para clientes locais.</div>
+            <a class="card-link" href="care.html">Ver planos de assistência <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+            <span class="interactive-hint">CLIQUE PARA VER DETALHES</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="flow-section">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="section-kicker">Ligados desde a conceção</span>
+          <h2>Uma forma melhor de desenvolver e operar.</h2>
+          <p>Do primeiro commit ao equipamento que executa o seu código, reunimos todas as peças.</p>
+        </div>
+        <div class="flow-grid">
+          <article class="flow-step"><div class="flow-number">01</div><h3>Desenvolva no Hub</h3><p><strong>Envie código, faça a gestão dos repositórios</strong> e execute automações na nuvem da RegByte.</p></article>
+          <article class="flow-step"><div class="flow-number">02</div><h3>Execute no Craft</h3><p>Combine o seu software com estações de trabalho fiáveis, mini-servidores locais e equipamento de rede para o escritório.</p></article>
+          <article class="flow-step"><div class="flow-number">03</div><h3>Protegido pela Care</h3><p>Mantenha todos os servidores, dispositivos e garantias protegidos 24/7, online ou presencialmente.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section infrastructure" id="infrastructure">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="section-kicker">Presença no terreno</span>
+          <h2>Alcance digital. Presença local.</h2>
+          <p>A nossa infraestrutura híbrida aproxima a fiabilidade de uma operação central de cada cliente.</p>
+        </div>
+        <div class="infra-grid">
+          <article class="infra-card">
+            <span class="infra-label"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 14h12M3.5 14V5.5L8 2l4.5 3.5V14M6 14V9h4v5M6 6h.01M10 6h.01"/></svg>INSTALAÇÃO CENTRAL / SEDE</span>
+            <h3>Armazém e centro de operações</h3>
+            <p>A nossa sede reúne os escritórios, uma sala de servidores climatizada que suporta a RegByte Hub e a área de montagem e testes da RegByte Craft.</p>
+            <div class="infra-foot"><span></span> SERVIDORES · MONTAGEM · TESTES</div>
+          </article>
+          <article class="infra-card">
+            <span class="infra-label"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 14s5-4.2 5-8a5 5 0 1 0-10 0c0 3.8 5 8 5 8Z"/><circle cx="8" cy="6" r="1.7"/></svg>ACESSO LOCAL / PARCEIROS</span>
+            <h3>Pontos de assistência em cibercafés</h3>
+            <p>Os balcões dos nossos parceiros em cibercafés locais facilitam o acesso presencial à assistência RegByte Care, ao diagnóstico e ao levantamento de equipamento, sem os custos de uma loja tradicional.</p>
+            <div class="infra-foot"><span></span> ASSISTÊNCIA PRESENCIAL · LEVANTAMENTO LOCAL</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-wrap">
+      <div class="wrap">
+        <div class="cta-banner">
+          <div class="cta-copy"><h2>Comece hoje a construir com a RegByte.</h2><p>Crie um repositório gratuito na Hub, encomende equipamento testado na Craft ou fale com a equipa Care.</p></div>
+          <div class="cta-actions">
+            <button class="button button-primary" type="button" data-contact="Criar conta gratuita no Hub">Criar conta gratuita no Hub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h10M8 3l5 5-5 5"/></svg></button>
+            <button class="button button-ghost" type="button" data-contact="Contactar a RegByte">Contactar a RegByte</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="#home">
+            <img class="brand-logo" src="./RegByte_ Shining Through the Digital Future.png" alt="RegByte — Shining Through the Digital Future">
+          </a>
+          <p>Uma empresa de tecnologia para as ferramentas com que desenvolve, o equipamento com que trabalha e a assistência que mantém tudo a funcionar.</p>
+        </div>
+        <div><h3 class="footer-title">Explorar</h3><nav class="footer-links" aria-label="Navegação do rodapé"><a href="hub.html">Hub</a><a href="craft.html">Craft</a><a href="care.html">Care</a><a href="#infrastructure">Infraestrutura</a></nav></div>
+        <div><h3 class="footer-title">Estado da plataforma</h3><div class="status-line"><span class="status-dot"></span>Todos os serviços operacionais</div></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 RegByte Group</span><span>GRUPO REGBYTE · R&amp;B</span></div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <div class="modal-head">
+        <div><span class="modal-kicker" id="modal-kicker">REGBYTE</span><h2 id="modal-title">Entre em contacto</h2></div>
+        <button class="modal-close" type="button" aria-label="Fechar janela"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
+      </div>
+      <div id="modal-content"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const backdrop = document.getElementById("modal-backdrop");
+      const modal = backdrop.querySelector(".modal");
+      const title = document.getElementById("modal-title");
+      const kicker = document.getElementById("modal-kicker");
+      const content = document.getElementById("modal-content");
+      const closeButton = backdrop.querySelector(".modal-close");
+      const menuButton = document.querySelector(".menu-toggle");
+      const navigation = document.getElementById("primary-navigation");
+      let previousFocus = null;
+
+      const branchDetails = {
+        hub: {
+          kicker: "REGBYTE HUB / CÓDIGO E NUVEM",
+          title: "Desenvolva sem limites.",
+          copy: "Um espaço integrado para o seu código, os seus colaboradores e os fluxos de trabalho que dão vida às ideias.",
+          points: ["Comece com repositórios públicos gratuitos e ilimitados.", "Repositórios privados e planos de colaboração para equipas.", "Pipelines CI/CD e capacidade de computação dedicada."]
+        },
+        craft: {
+          kicker: "REGBYTE CRAFT / EQUIPAMENTO E ACESSÓRIOS",
+          title: "Equipamento pronto para trabalhar.",
+          copy: "Encontre as ferramentas certas para a sua equipa, montadas e testadas por quem sabe o que expede.",
+          points: ["Computadores portáteis empresariais e estações de trabalho personalizadas.", "Servidores compactos para alojamento próprio e equipamento de rede.", "Todos os sistemas são montados, comparados em benchmarks e submetidos a testes de esforço."]
+        },
+        care: {
+          kicker: "REGBYTE CARE / ASSISTÊNCIA 24/7",
+          title: "Apoio especializado, a qualquer hora.",
+          copy: "Conte com monitorização proativa e assistência por pessoas reais, esteja a sua equipa perto ou online.",
+          points: ["Telemetria contínua dos servidores e alertas automatizados.", "Diagnóstico remoto de problemas e gestão de garantias.", "Assistência técnica presencial em pontos de apoio locais."]
+        }
+      };
+
+      function openModal({ heading, label, body }) {
+        previousFocus = document.activeElement;
+        title.textContent = heading;
+        kicker.textContent = label;
+        content.innerHTML = body;
+        backdrop.classList.add("is-open");
+        backdrop.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+        closeButton.focus();
+      }
+
+      function openContact(request) {
+        openModal({
+          heading: request,
+          label: "REGBYTE / VAMOS CONVERSAR",
+          body: '<p class="modal-copy">Partilhe alguns dados para começar. Este formulário de demonstração valida o pedido; é necessário ligar um serviço para o enviar.</p>' +
+            '<form class="modal-form" id="contact-form">' +
+            '<label>Nome<input name="name" autocomplete="name" required placeholder="Ana Silva"></label>' +
+            '<label>E-mail profissional<input name="email" type="email" autocomplete="email" required placeholder="alex@empresa.pt"></label>' +
+            '<label>Como podemos ajudar?<textarea name="message" required placeholder="Tenho interesse em..."></textarea></label>' +
+            '<button class="button button-primary" type="submit">Enviar mensagem <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>' +
+            '<p class="form-note" role="status" aria-live="polite"></p></form>'
+        });
+        const form = document.getElementById("contact-form");
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          const note = form.querySelector(".form-note");
+          if (!form.reportValidity()) {
+            note.textContent = "Preencha todos os campos com um endereço de e-mail válido.";
+            note.classList.add("error");
+            return;
+          }
+          note.classList.remove("error");
+          note.textContent = "Formulário de demonstração validado. Ligue um serviço de backend para enviar esta mensagem.";
+          form.querySelector('button[type="submit"]').disabled = true;
+        });
+      }
+
+      function openSignInDemo() {
+        openModal({
+          heading: "Iniciar sessão na RegByte Hub",
+          label: "REGBYTE HUB / DEMONSTRAÇÃO DE ACESSO",
+          body: '<p class="demo-notice">Apenas demonstração: este ecrã não autentica contas. As credenciais não são enviadas nem guardadas.</p>' +
+            '<form class="modal-form" id="signin-demo-form" autocomplete="off">' +
+            '<label>Endereço de e-mail<input name="email" type="email" autocomplete="off" required placeholder="nome@empresa.pt"></label>' +
+            '<label>Palavra-passe<input name="password" type="password" autocomplete="off" required placeholder="Introduza qualquer palavra-passe de demonstração"></label>' +
+            '<button class="button button-primary" type="submit">Continuar para o Hub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h10M8 3l5 5-5 5"/></svg></button>' +
+            '<p class="form-note" role="status" aria-live="polite"></p></form>'
+        });
+        const form = document.getElementById("signin-demo-form");
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+          form.querySelector('input[name="password"]').value = "";
+          form.querySelector(".form-note").textContent = "Acesso de demonstração concluído — nenhuma conta foi verificada e nada foi enviado nem guardado.";
+        });
+      }
+
+      document.querySelectorAll("[data-signin]").forEach(function (button) {
+        button.addEventListener("click", openSignInDemo);
+      });
+
+      document.querySelectorAll("[data-contact]").forEach(function (button) {
+        button.addEventListener("click", function () { openContact(button.dataset.contact); });
+      });
+
+      document.querySelectorAll(".branch-detail").forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          event.preventDefault();
+          const detail = branchDetails[link.dataset.branch];
+          const list = detail.points.map(function (point) {
+            return '<li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 8 3.2 3.2L13 4.5"/></svg>' + point + '</li>';
+          }).join("");
+          const hubLink = link.dataset.branch === "hub"
+            ? '<a class="button button-ghost" href="hub.html">Explorar RegByte Hub</a>'
+            : "";
+          openModal({
+            heading: detail.title,
+            label: detail.kicker,
+            body: '<p class="modal-copy">' + detail.copy + '</p><ul class="detail-list">' + list + '</ul>' + hubLink +
+              '<button class="button button-primary detail-contact" type="button">Falar com a nossa equipa <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h10M8 3l5 5-5 5"/></svg></button>'
+          });
+          content.querySelector(".detail-contact").addEventListener("click", function () {
+            openContact("Falar com a nossa equipa");
+          });
+        });
+      });
+
+      function closeModal() {
+        backdrop.classList.remove("is-open");
+        backdrop.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+        if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+      }
+      closeButton.addEventListener("click", closeModal);
+      backdrop.addEventListener("click", function (event) {
+        if (event.target === backdrop) closeModal();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && backdrop.classList.contains("is-open")) closeModal();
+        if (event.key === "Tab" && backdrop.classList.contains("is-open")) {
+          const focusable = modal.querySelectorAll('button:not([disabled]), input, textarea, a[href], [tabindex]:not([tabindex="-1"])');
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        }
+      });
+      menuButton.addEventListener("click", function () {
+        const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "Abrir menu de navegação" : "Fechar menu de navegação");
+        navigation.classList.toggle("is-open", !isOpen);
+      });
+      navigation.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          navigation.classList.remove("is-open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Abrir menu de navegação");
+        });
+      });
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reducedMotion && "IntersectionObserver" in window) {
+        const revealItems = Array.from(document.querySelectorAll(
+          ".section-header, .branch-card, .flow-step, .infra-card, .cta-banner, .footer-main"
+        ));
+        revealItems.forEach(function (item, index) {
+          item.classList.add("reveal");
+          item.style.setProperty("--reveal-delay", (index % 3) * 80 + "ms");
+        });
+        document.body.classList.add("motion-ready");
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -28px 0px" });
+        revealItems.forEach(function (item) { revealObserver.observe(item); });
+        window.addEventListener("scroll", function () {
+          revealItems.forEach(function (item) {
+            if (item.getBoundingClientRect().top < window.innerHeight) {
+              item.classList.add("is-visible");
+              revealObserver.unobserve(item);
+            }
+          });
+        }, { passive: true });
+      }
+    }());
+  </script>
+</body>
+</html>

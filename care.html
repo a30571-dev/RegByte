@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d16">
+  <meta name="description" content="Assistência RegByte Care 24/7, com monitorização proativa, garantias de equipamento e apoio técnico especializado.">
+  <title>RegByte Care — Operações e Assistência 24/7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d16;
+      --panel: #111827;
+      --panel-soft: #0e1522;
+      --line: #1f2937;
+      --text: #f3f7fc;
+      --muted: #9aa8bb;
+      --dim: #708096;
+      --violet: #a855f7;
+      --violet-bright: #c084fc;
+      --violet-deep: #7c3aed;
+      --magenta: #e879f9;
+      --green: #63cbab;
+      --mono: "DM Mono", "SFMono-Regular", Consolas, monospace;
+      --sans: "Manrope", Inter, ui-sans-serif, system-ui, sans-serif;
+      --wrap: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 104px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 14px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+    body.overlay-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    ::selection { background: rgba(168,85,247,.3); color: #fff; }
+    .wrap { width: min(var(--wrap),calc(100% - 48px)); margin-inline: auto; }
+
+    .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(31,41,55,.82); background: rgba(9,13,22,.88); backdrop-filter: blur(18px); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+    .brand-logo { display: block; width: 106px; height: auto; mix-blend-mode: screen; }
+    .brand-divider { width: 1px; height: 28px; background: #293244; }
+    .brand-division { display: grid; line-height: 1.2; }
+    .brand-division strong { font-size: 15px; letter-spacing: -.045em; }
+    .brand-division small { margin-top: 4px; color: #7f8ca0; font: 8px var(--mono); white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 22px; margin-left: auto; }
+    .nav-links a { position: relative; color: #aab6c7; font-size: 10px; font-weight: 600; transition: color .2s ease; white-space: nowrap; }
+    .nav-links a::after { content: ""; position: absolute; right: 0; bottom: -7px; left: 0; height: 1px; background: linear-gradient(90deg,var(--violet-bright),var(--magenta)); transform: scaleX(0); transform-origin: left; transition: transform .22s ease; }
+    .nav-links a:hover { color: #e9d5ff; }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-actions { display: flex; align-items: center; gap: 9px; }
+    .button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px solid transparent; border-radius: 6px; font-size: 10px; font-weight: 700; transition: transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease; cursor: pointer; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: linear-gradient(110deg,var(--violet-deep),#c026d3); color: #fff; box-shadow: 0 7px 22px rgba(139,92,246,.17); }
+    .button-primary:hover { box-shadow: 0 9px 28px rgba(192,38,211,.28); }
+    .button-ghost { border-color: #293345; background: rgba(17,24,39,.62); color: #d3deeb; }
+    .button-ghost:hover { border-color: #7042a6; background: #151526; }
+    .button svg { width: 14px; height: 14px; }
+    .system-badge { display: inline-flex; min-height: 34px; align-items: center; gap: 7px; padding: 0 9px; border: 1px solid rgba(99,203,171,.23); border-radius: 5px; background: rgba(13,38,32,.44); color: #9de3c7; font: 8px var(--mono); white-space: nowrap; }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #56d3a5; box-shadow: 0 0 8px rgba(86,211,165,.65); }
+    .menu-toggle { display: none; width: 38px; height: 38px; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: transparent; cursor: pointer; }
+    .menu-toggle svg { width: 18px; height: 18px; }
+
+    .hero { position: relative; overflow: hidden; isolation: isolate; border-bottom: 1px solid rgba(31,41,55,.7); background: radial-gradient(ellipse at 75% 32%,rgba(124,58,237,.18),transparent 42%),linear-gradient(180deg,#0b0e19,#090d16 91%); }
+    .hero::before { content: ""; position: absolute; z-index: -2; inset: 0; background-image: linear-gradient(rgba(110,84,143,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(110,84,143,.055) 1px,transparent 1px); background-size: 58px 58px; mask-image: linear-gradient(to bottom,black,transparent 90%); }
+    .hero::after { content: ""; position: absolute; z-index: -1; top: 39%; right: 5%; width: 430px; height: 360px; border-radius: 50%; background: rgba(139,92,246,.13); filter: blur(100px); animation: glow-pulse 10s ease-in-out infinite alternate; }
+    .hero-grid { display: grid; min-height: 440px; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 40px; padding-block: 62px 52px; }
+    .hero-copy { position: relative; z-index: 1; animation: enter-up .75s cubic-bezier(.2,.7,.25,1) both; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid rgba(192,132,252,.26); border-radius: 5px; background: rgba(36,20,58,.55); color: #e5c7ff; font: 9px/1.4 var(--mono); letter-spacing: .075em; }
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--violet-bright); box-shadow: 0 0 10px var(--violet); }
+    h1 { max-width: 700px; margin: 23px 0 14px; font-size: clamp(40px,5vw,62px); font-weight: 700; line-height: 1.1; letter-spacing: -.065em; }
+    .gradient-text { background: linear-gradient(100deg,#d8b4fe,#e879f9); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-copy > p { max-width: 660px; margin: 0; color: #a5b2c4; font-size: 12px; line-height: 1.9; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .hero-actions .button { min-height: 44px; padding-inline: 16px; }
+    .hero-assurance { display: flex; flex-wrap: wrap; gap: 9px 16px; margin-top: 24px; color: #8998ac; font: 8px var(--mono); }
+    .hero-assurance span { display: inline-flex; align-items: center; gap: 6px; }
+    .hero-assurance svg { width: 13px; height: 13px; color: var(--green); }
+    .hero-panel { position: relative; display: grid; min-height: 305px; place-items: center; animation: enter-up .9s .12s cubic-bezier(.2,.7,.25,1) both; }
+    .hero-ring { position: absolute; width: min(340px,100%); aspect-ratio: 1; border: 1px solid rgba(192,132,252,.13); border-radius: 50%; box-shadow: 0 0 0 27px rgba(192,132,252,.025),0 0 0 58px rgba(192,132,252,.018); }
+    .monitor-panel { position: relative; z-index: 1; width: min(310px,88%); padding: 18px; border: 1px solid #3c3150; border-radius: 9px; background: linear-gradient(145deg,rgba(24,22,39,.97),rgba(14,18,29,.98)); box-shadow: 0 28px 80px rgba(0,0,0,.4),0 0 38px rgba(139,92,246,.12); animation: panel-float 6s ease-in-out infinite; }
+    .monitor-top { display: flex; align-items: center; justify-content: space-between; color: #9aa8bb; font: 8px var(--mono); }
+    .monitor-top span:last-child { display: flex; align-items: center; gap: 6px; color: #8fe0c0; }
+    .monitor-top .status-dot { width: 5px; height: 5px; }
+    .monitor-chart { display: grid; height: 132px; grid-template-columns: repeat(28,1fr); align-items: end; gap: 4px; margin-top: 18px; padding: 10px 7px 0; border: 1px solid #27283a; border-radius: 5px; background: repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(124,103,148,.1) 32px); }
+    .monitor-chart i { display: block; height: var(--bar-height); border-radius: 2px 2px 0 0; background: linear-gradient(0deg,#7c3aed,#d8b4fe); opacity: .8; animation: bar-glow 2.8s ease-in-out infinite alternate; }
+    .monitor-legend { display: flex; justify-content: space-between; margin-top: 10px; color: #77859a; font: 7px var(--mono); }
+    .monitor-legend span:first-child { color: #cfadf0; }
+    .monitor-metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; margin-top: 13px; }
+    .monitor-metrics div { padding: 8px; border: 1px solid #262738; border-radius: 4px; background: rgba(10,14,24,.6); }
+    .monitor-metrics span { display: block; color: #77859a; font: 6px var(--mono); text-transform: uppercase; }
+    .monitor-metrics strong { display: block; margin-top: 3px; color: #d9c2ee; font: 10px var(--mono); }
+    .hero-demo-label { position: absolute; right: 4%; bottom: 1%; color: #7b6b8f; font: 7px var(--mono); letter-spacing: .06em; }
+
+    .telemetry { padding: 44px 0 70px; }
+    .section-heading { max-width: 720px; margin: 0 auto 30px; text-align: center; }
+    .section-kicker { color: var(--violet-bright); font: 9px/1.5 var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    h2 { margin: 10px 0 9px; font-size: clamp(27px,3.8vw,39px); line-height: 1.2; letter-spacing: -.055em; font-weight: 700; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 11px; }
+    .telemetry-note { display: flex; justify-content: center; gap: 7px; margin: -15px 0 19px; color: #748398; font: 8px var(--mono); text-align: center; }
+    .telemetry-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+    .telemetry-card { display: flex; min-height: 108px; align-items: flex-start; gap: 10px; padding: 14px; border: 1px solid #222d3b; border-radius: 7px; background: linear-gradient(145deg,#111827,#0e1420); text-align: left; cursor: pointer; transition: transform .2s ease,border-color .2s ease,background .2s ease; }
+    .telemetry-card:hover { transform: translateY(-3px); border-color: #594077; background: linear-gradient(145deg,#161827,#101522); }
+    .telemetry-icon { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; border: 1px solid #49325f; border-radius: 6px; background: #1a1428; color: #d3a6ff; }
+    .telemetry-icon svg { width: 15px; height: 15px; }
+    .telemetry-content { min-width: 0; }
+    .telemetry-content strong { display: block; color: #dfe6ef; font-size: 9px; line-height: 1.5; }
+    .telemetry-content span { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; color: #8de0bd; font: 7px var(--mono); }
+    .telemetry-content .status-dot { width: 5px; height: 5px; }
+
+    .section { padding: 80px 0; }
+    .tiers-section { border-block: 1px solid rgba(31,41,55,.6); background: linear-gradient(180deg,#0d111c,#090d16); }
+    .tier-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 11px; counter-reset: tier; }
+    .tier-card { position: relative; min-height: 260px; padding: 19px; border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(150deg,rgba(17,24,39,.98),rgba(13,19,30,.98)); transition: transform .22s ease,border-color .22s ease,box-shadow .22s ease; }
+    .tier-card:hover { transform: translateY(-4px); border-color: #68458b; box-shadow: 0 16px 38px rgba(0,0,0,.22); }
+    .tier-card:nth-child(4) { border-color: #48365f; background: linear-gradient(150deg,#171426,#101521); }
+    .tier-top { display: flex; align-items: center; justify-content: space-between; gap: 9px; }
+    .tier-number { color: #9d7bb9; font: 9px var(--mono); letter-spacing: .08em; }
+    .tier-target { padding: 5px 7px; border: 1px solid #3b304a; border-radius: 4px; background: rgba(124,58,237,.1); color: #d0a6f2; font: 7px var(--mono); }
+    .tier-card h3 { margin: 19px 0 7px; font-size: 13px; letter-spacing: -.03em; }
+    .tier-card p { margin: 0; color: #97a4b7; font-size: 9px; line-height: 1.8; }
+    .tier-services { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 13px; }
+    .tier-services span { padding: 4px 6px; border: 1px solid #273142; border-radius: 4px; color: #8795a9; font: 7px var(--mono); }
+    .tier-marker { position: absolute; bottom: 15px; left: 19px; display: flex; align-items: center; gap: 6px; color: #7f8ca0; font: 7px var(--mono); }
+    .tier-marker::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #a855f7; box-shadow: 0 0 8px rgba(168,85,247,.55); }
+
+    .capability-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 13px; }
+    .capability-card { min-height: 205px; padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(145deg,#111827,#0e1420); }
+    .capability-icon { display: grid; width: 39px; height: 39px; place-items: center; border: 1px solid #49325f; border-radius: 7px; background: #1a1428; color: #d3a6ff; }
+    .capability-icon svg { width: 18px; height: 18px; }
+    .capability-card h3 { margin: 16px 0 7px; font-size: 13px; }
+    .capability-card p { margin: 0; color: #97a4b7; font-size: 9px; line-height: 1.8; }
+    .capability-card strong { color: #d8c6e7; font-weight: 600; }
+
+    .kiosk-section { padding-top: 2px; padding-bottom: 88px; }
+    .kiosk-panel { display: grid; grid-template-columns: .85fr 1.15fr; overflow: hidden; border: 1px solid #30283e; border-radius: 9px; background: linear-gradient(135deg,#151323,#101521 70%); }
+    .kiosk-info { padding: 26px; border-right: 1px solid #292538; background: radial-gradient(ellipse at 0% 0%,rgba(124,58,237,.13),transparent 45%); }
+    .kiosk-info h3 { margin: 11px 0 7px; font-size: 20px; letter-spacing: -.04em; }
+    .kiosk-info > p { margin: 0; color: #9aa8bb; font-size: 10px; line-height: 1.8; }
+    .kiosk-demo-note { margin-top: 17px; padding: 10px; border-left: 2px solid #a855f7; background: rgba(124,58,237,.08); color: #b6a4c8; font: 7px/1.7 var(--mono); }
+    .kiosk-booking { padding: 23px; }
+    .kiosk-search { display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid #293345; border-radius: 5px; background: #0b111c; }
+    .kiosk-search svg { width: 14px; height: 14px; flex: 0 0 auto; color: #79879b; }
+    .kiosk-search input { width: 100%; height: 36px; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 9px; }
+    .kiosk-search input::placeholder { color: #738197; }
+    .kiosk-list { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; margin-top: 10px; }
+    .kiosk-option { min-height: 76px; padding: 9px; border: 1px solid #263142; border-radius: 5px; background: #0e1521; text-align: left; cursor: pointer; transition: border-color .2s ease,background .2s ease; }
+    .kiosk-option:hover, .kiosk-option.is-selected { border-color: #8a58b5; background: rgba(124,58,237,.11); }
+    .kiosk-option strong { display: block; color: #dce5ef; font-size: 8px; line-height: 1.5; }
+    .kiosk-option span { display: block; margin-top: 4px; color: #8391a5; font: 7px var(--mono); }
+    .kiosk-empty { grid-column: 1/-1; padding: 18px 10px; color: #91a0b4; font-size: 9px; text-align: center; }
+    .booking-form { display: grid; grid-template-columns: repeat(2,1fr); gap: 9px; margin-top: 13px; }
+    .booking-form label { display: grid; gap: 4px; color: #b9c4d2; font-size: 8px; font-weight: 700; }
+    .booking-form input, .booking-form select { width: 100%; min-width: 0; height: 34px; border: 1px solid #29384a; border-radius: 5px; outline: 0; background: #0b121d; color: #e8edf4; padding: 0 8px; font-size: 8px; }
+    .booking-form input:focus, .booking-form select:focus { border-color: #a855f7; box-shadow: 0 0 0 2px rgba(168,85,247,.1); }
+    .booking-form .full { grid-column: 1/-1; }
+    .booking-form .button { width: 100%; min-height: 37px; }
+    .booking-message { grid-column: 1/-1; min-height: 16px; margin: 0; color: #76d6b1; font-size: 8px; line-height: 1.6; }
+    .booking-message.error { color: #f29eab; }
+
+    .plans-section { border-block: 1px solid rgba(31,41,55,.6); background: linear-gradient(180deg,#0b101a,#0d111c); }
+    .plan-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 13px; align-items: stretch; }
+    .plan-card { position: relative; display: flex; min-height: 310px; flex-direction: column; padding: 22px; border: 1px solid #263142; border-radius: 8px; background: linear-gradient(150deg,#111827,#0e1420); }
+    .plan-card.featured { border-color: #7549a0; background: radial-gradient(ellipse at 100% 0%,rgba(147,51,234,.17),transparent 48%),linear-gradient(150deg,#171426,#101521); box-shadow: 0 14px 40px rgba(124,58,237,.1); }
+    .plan-badge { position: absolute; top: 13px; right: 13px; padding: 5px 7px; border: 1px solid #6d4690; border-radius: 4px; background: rgba(124,58,237,.15); color: #e1c4fb; font: 7px var(--mono); }
+    .plan-card h3 { margin: 13px 0 6px; font-size: 16px; letter-spacing: -.035em; }
+    .plan-subtitle { min-height: 36px; margin: 0; color: #94a1b4; font-size: 9px; line-height: 1.7; }
+    .plan-included { margin: 15px 0 11px; color: #dbc6ee; font: 8px var(--mono); }
+    .plan-features { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .plan-features li { display: flex; gap: 7px; color: #a2afbf; font-size: 9px; line-height: 1.55; }
+    .plan-features svg { width: 12px; height: 12px; flex: 0 0 auto; margin-top: 1px; color: #68d0aa; }
+    .plan-card .button { width: 100%; margin-top: auto; }
+
+    .ecosystem { padding: 78px 0 88px; }
+    .ecosystem-banner { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 28px; overflow: hidden; padding: 30px 34px; border: 1px solid #463260; border-radius: 9px; background: radial-gradient(ellipse at 50% 0%,rgba(147,51,234,.17),transparent 52%),linear-gradient(110deg,#171426,#101521); }
+    .ecosystem-banner::after { content: ""; position: absolute; top: -150px; left: 38%; width: 270px; height: 270px; border: 1px solid rgba(192,132,252,.11); border-radius: 50%; box-shadow: 0 0 0 26px rgba(192,132,252,.02),0 0 0 52px rgba(192,132,252,.015); pointer-events: none; }
+    .ecosystem-side { position: relative; z-index: 1; }
+    .ecosystem-side h3 { margin: 9px 0 6px; font-size: 15px; letter-spacing: -.035em; }
+    .ecosystem-side p { margin: 0; color: #9aa8bb; font-size: 9px; line-height: 1.8; }
+    .ecosystem-divider { position: relative; z-index: 1; width: 1px; height: 78px; background: #40334f; }
+    .ecosystem-side .ecosystem-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 11px; color: #d3a6ff; font-size: 8px; font-weight: 700; }
+    .ecosystem-link svg { width: 12px; height: 12px; }
+
+    .site-footer { padding: 41px 0 20px; border-top: 1px solid var(--line); background: #080c13; }
+    .footer-grid { display: grid; grid-template-columns: 1.35fr 1.2fr 1fr 1fr; gap: 24px; padding-bottom: 30px; }
+    .footer-brand { display: flex; align-items: flex-start; gap: 10px; }
+    .footer-brand .brand-logo { width: 88px; }
+    .footer-brand p { max-width: 230px; margin: 0; color: #8593a6; font-size: 9px; line-height: 1.8; }
+    .footer-title { margin: 2px 0 12px; color: #d7e0eb; font: 9px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+    .footer-links { display: grid; grid-template-columns: repeat(2,max-content); gap: 9px 15px; }
+    .footer-links a { color: #96a4b7; font-size: 9px; transition: color .2s ease; }
+    .footer-links a:hover { color: var(--violet-bright); }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 12px; padding-top: 15px; border-top: 1px solid #192231; color: #657387; font: 8px var(--mono); }
+
+    .overlay { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; padding: 18px; background: rgba(3,7,13,.78); backdrop-filter: blur(8px); opacity: 0; visibility: hidden; transition: opacity .2s ease,visibility .2s ease; }
+    .overlay.is-open { opacity: 1; visibility: visible; }
+    .dialog { width: min(550px,100%); max-height: min(740px,92vh); overflow: auto; padding: 24px; border: 1px solid #392e4c; border-radius: 9px; background: #101824; box-shadow: 0 25px 90px rgba(0,0,0,.5); transform: translateY(8px) scale(.99); transition: transform .2s ease; }
+    .overlay.is-open .dialog { transform: translateY(0) scale(1); }
+    .dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+    .dialog-kicker { color: var(--violet-bright); font: 8px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .dialog h2 { margin: 7px 0; font-size: 21px; }
+    .dialog-close { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border: 1px solid #293345; border-radius: 5px; background: transparent; color: #aeb9c8; cursor: pointer; }
+    .dialog-close:hover { border-color: #77519a; color: white; }
+    .dialog-copy { margin: 4px 0 16px; color: #a1afc1; font-size: 10px; line-height: 1.8; }
+    .request-form { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .request-form label { display: grid; gap: 5px; color: #c6d1de; font-size: 9px; font-weight: 700; }
+    .request-form .full { grid-column: 1/-1; }
+    .request-form input, .request-form select, .request-form textarea { width: 100%; min-width: 0; border: 1px solid #29384a; border-radius: 5px; outline: 0; background: #0b121d; color: white; padding: 10px 11px; font-size: 10px; }
+    .request-form input, .request-form select { height: 37px; }
+    .request-form textarea { min-height: 95px; resize: vertical; }
+    .request-form input:focus, .request-form select:focus, .request-form textarea:focus { border-color: #a855f7; box-shadow: 0 0 0 3px rgba(168,85,247,.11); }
+    .sla-preview { padding: 10px 12px; border: 1px solid #49335f; border-radius: 5px; background: rgba(124,58,237,.09); color: #d9c3e9; font-size: 9px; line-height: 1.7; }
+    .sla-preview strong { color: #e6ccfb; }
+    .form-feedback { min-height: 18px; margin: 0; color: #72d6b0; font-size: 9px; line-height: 1.6; }
+    .form-feedback.error { color: #f29eab; }
+
+    .ticket-backdrop { position: fixed; z-index: 60; inset: 0; overflow: hidden; background: rgba(3,7,13,.7); opacity: 0; visibility: hidden; transition: opacity .22s ease,visibility .22s ease; }
+    .ticket-backdrop.is-open { opacity: 1; visibility: visible; }
+    .ticket-drawer { position: absolute; top: 0; right: 0; display: flex; width: min(430px,100%); height: 100%; flex-direction: column; border-left: 1px solid #30283e; background: #0e1420; box-shadow: -25px 0 80px rgba(0,0,0,.4); transform: translateX(102%); transition: transform .28s cubic-bezier(.2,.7,.25,1); }
+    .ticket-backdrop.is-open .ticket-drawer { transform: translateX(0); }
+    .ticket-head { display: flex; align-items: flex-start; justify-content: space-between; padding: 20px; border-bottom: 1px solid #222b39; }
+    .ticket-head h2 { margin: 0; font-size: 18px; }
+    .ticket-head p { margin: 4px 0 0; color: #8190a4; font: 8px var(--mono); }
+    .ticket-body { overflow: auto; padding: 20px; }
+    .ticket-form { display: flex; gap: 7px; }
+    .ticket-form input { width: 100%; min-width: 0; height: 38px; border: 1px solid #29384a; border-radius: 5px; outline: 0; background: #0b121d; color: white; padding: 0 10px; font: 10px var(--mono); }
+    .ticket-form input:focus { border-color: #a855f7; }
+    .ticket-form .button { flex: 0 0 auto; }
+    .ticket-samples { margin: 10px 0 19px; color: #748398; font: 8px/1.7 var(--mono); }
+    .ticket-result { display: none; padding: 15px; border: 1px solid #2c3545; border-radius: 6px; background: #111827; }
+    .ticket-result.is-visible { display: block; }
+    .ticket-result-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .ticket-result h3 { margin: 0; color: #e2e8f0; font-size: 12px; }
+    .ticket-result-id { color: #c89be9; font: 8px var(--mono); }
+    .ticket-status { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 5px 7px; border: 1px solid rgba(99,203,171,.2); border-radius: 4px; background: rgba(13,38,32,.4); color: #91dfbf; font: 8px var(--mono); }
+    .ticket-status.waiting { border-color: #63522f; background: rgba(99,76,30,.12); color: #dec68e; }
+    .ticket-status.resolved { border-color: #49335f; background: rgba(124,58,237,.1); color: #d4b8ef; }
+    .ticket-note { margin: 13px 0 0; color: #9eacbd; font-size: 9px; line-height: 1.8; }
+    .ticket-update { margin-top: 15px; padding-top: 12px; border-top: 1px solid #273142; color: #758398; font: 8px/1.7 var(--mono); }
+
+    @keyframes enter-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes panel-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes glow-pulse { from { opacity: .55; transform: scale(.92); } to { opacity: 1; transform: scale(1.08); } }
+    @keyframes bar-glow { from { opacity: .55; } to { opacity: .95; } }
+    .reveal { transition: opacity .6s ease,transform .6s cubic-bezier(.2,.7,.25,1); transition-delay: var(--reveal-delay,0ms); }
+    .motion-ready .reveal { opacity: 0; transform: translateY(16px); }
+    .motion-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1120px) {
+      .nav { flex-wrap: wrap; gap: 0 16px; padding-top: 8px; }
+      .brand { margin-right: auto; }
+      .nav-actions { margin-left: auto; }
+      .nav-links { order: 3; width: 100%; justify-content: center; padding: 10px 0 11px; }
+      .site-header .nav { min-height: 70px; }
+      .tier-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 780px) {
+      .wrap { width: min(var(--wrap),calc(100% - 36px)); }
+      .nav { position: relative; min-height: 70px; padding-block: 9px; gap: 0 12px; }
+      .brand-logo { width: 91px; }
+      .brand { gap: 8px; }
+      .brand-division strong { font-size: 13px; }
+      .brand-division small { font-size: 7px; }
+      .menu-toggle { display: grid; }
+      .nav-links { display: none; position: absolute; z-index: 5; top: 100%; right: 0; left: 0; grid-template-columns: repeat(2,1fr); gap: 0 12px; padding: 8px 15px 13px; border: 1px solid #273244; border-radius: 0 0 7px 7px; background: rgba(9,13,22,.98); box-shadow: 0 14px 28px rgba(0,0,0,.28); }
+      .nav-links.is-open { display: grid; }
+      .nav-links a { padding: 10px 2px; border-bottom: 1px solid #1d2735; }
+      .nav-links a::after { display: none; }
+      .nav-actions { order: 4; width: 100%; justify-content: space-between; margin: 8px 0 0; }
+      .hero-grid { min-height: 0; grid-template-columns: 1fr; gap: 6px; padding-block: 59px 30px; }
+      .hero-copy { text-align: center; }
+      .hero-copy > p { margin-inline: auto; }
+      h1 { margin-inline: auto; font-size: clamp(38px,8vw,55px); }
+      .hero-actions,.hero-assurance { justify-content: center; }
+      .hero-panel { min-height: 285px; margin-top: 5px; }
+      .hero-ring { width: min(300px,78vw); }
+      .monitor-panel { width: min(300px,82%); }
+      .hero-demo-label { right: 4%; bottom: -4px; }
+      .telemetry { padding-top: 38px; }
+      .telemetry-grid { grid-template-columns: repeat(2,1fr); }
+      .section { padding: 66px 0; }
+      .capability-grid { grid-template-columns: 1fr; }
+      .capability-card { min-height: 0; }
+      .kiosk-section { padding-top: 0; padding-bottom: 68px; }
+      .kiosk-panel { grid-template-columns: 1fr; }
+      .kiosk-info { border-right: 0; border-bottom: 1px solid #292538; }
+      .plan-grid { grid-template-columns: 1fr; }
+      .plan-card { min-height: 0; }
+      .plan-card .button { margin-top: 20px; }
+      .ecosystem-banner { grid-template-columns: 1fr; gap: 17px; padding: 25px; }
+      .ecosystem-divider { width: 100%; height: 1px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px 18px; }
+      .footer-brand { grid-column: 1/-1; }
+    }
+    @media (max-width: 450px) {
+      .brand-logo { width: 76px; }
+      .brand-division small { max-width: 105px; white-space: normal; }
+      .nav-actions { gap: 5px; }
+      .nav-actions .button { padding-inline: 9px; font-size: 8px; }
+      .system-badge { padding-inline: 7px; font-size: 7px; }
+      .hero-grid { padding-top: 48px; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+      .hero-assurance { gap: 8px 12px; font-size: 7px; }
+      .hero-panel { min-height: 260px; }
+      .monitor-panel { width: 78%; padding: 13px; }
+      .monitor-chart { height: 112px; gap: 3px; }
+      .hero-demo-label { right: 0; font-size: 6px; }
+      .telemetry-grid { gap: 7px; }
+      .telemetry-card { min-height: 101px; gap: 7px; padding: 10px; }
+      .telemetry-content strong { font-size: 8px; }
+      .tier-grid { grid-template-columns: 1fr; }
+      .tier-card { min-height: 220px; }
+      .kiosk-list { grid-template-columns: 1fr; }
+      .kiosk-option { min-height: 60px; }
+      .booking-form,.request-form { grid-template-columns: 1fr; }
+      .booking-form .full,.request-form .full { grid-column: auto; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-links { grid-template-columns: 1fr 1fr; }
+      .footer-brand { flex-direction: column; }
+      .footer-bottom { flex-direction: column; }
+      .dialog { padding: 19px; }
+      .ticket-form { flex-wrap: wrap; }
+      .ticket-form input { flex: 1 1 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .motion-ready .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Página inicial da RegByte Care">
+        <img class="brand-logo" src="./RegByte_ Shining Through the Digital Future.png" alt="">
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-division"><strong>RegByte Care</strong><small>Uma empresa RegByte (R&amp;B)</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Abrir navegação de assistência" aria-expanded="false" aria-controls="care-navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav-links" id="care-navigation" aria-label="Navegação de assistência">
+        <a href="#support-tiers">Níveis de assistência</a>
+        <a href="#telemetry">Telemetria ativa</a>
+        <a href="#warranty-kiosks">Garantias e cibercafés</a>
+        <a href="#care-plans">Planos Care</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="system-badge" href="#telemetry"><span class="status-dot"></span> Serviços operacionais</a>
+        <button class="button button-ghost" type="button" data-open-ticket>Acompanhar pedido</button>
+        <button class="button button-primary" type="button" data-open-request>Abrir pedido de assistência</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> REGBYTE CARE <span aria-hidden="true">•</span> OPERAÇÕES E ASSISTÊNCIA 24/7</span>
+          <h1>Monitorização proativa, garantias rápidas e <span class="gradient-text">apoio especializado.</span></h1>
+          <p>Da telemetria automatizada dos servidores à triagem rápida por especialistas e ao diagnóstico presencial nos nossos cibercafés parceiros, a RegByte Care protege o seu código, os serviços na nuvem e o seu equipamento, 24 horas por dia.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" type="button" data-open-request>Enviar pedido de assistência <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h10M8 3l5 5-5 5"/></svg></button>
+            <a class="button button-ghost" href="#telemetry">Ver estado dos sistemas <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3v10m-5-5 5 5 5-5"/></svg></a>
+          </div>
+          <div class="hero-assurance">
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.2"/><path d="M8 4v4l2.5 1.5"/></svg> Alertas permanentes</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 14h12M3.5 14V5.5L8 2l4.5 3.5V14M6 14V9h4v5"/></svg> Online e presencial</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m8 1.5 5 2.2v3.7c0 3-2.2 5.2-5 6.7-2.8-1.5-5-3.7-5-6.7V3.7l5-2.2Z"/><path d="m5.5 7.7 1.6 1.6 3.5-3.6"/></svg> Garantia de equipamento Craft</span>
+          </div>
+        </div>
+        <div class="hero-panel" aria-label="Pré-visualização do painel de monitorização da RegByte Care">
+          <div class="hero-ring" aria-hidden="true"></div>
+          <div class="monitor-panel">
+            <div class="monitor-top"><span>R&amp;B / TELEMETRIA CARE</span><span><i class="status-dot"></i> TODOS OS SERVIÇOS OPERACIONAIS</span></div>
+            <div class="monitor-chart" aria-hidden="true">
+              <i style="--bar-height:35%"></i><i style="--bar-height:49%"></i><i style="--bar-height:41%"></i><i style="--bar-height:63%"></i><i style="--bar-height:52%"></i><i style="--bar-height:74%"></i><i style="--bar-height:55%"></i><i style="--bar-height:68%"></i><i style="--bar-height:46%"></i><i style="--bar-height:60%"></i><i style="--bar-height:79%"></i><i style="--bar-height:58%"></i><i style="--bar-height:48%"></i><i style="--bar-height:66%"></i><i style="--bar-height:84%"></i><i style="--bar-height:57%"></i><i style="--bar-height:69%"></i><i style="--bar-height:51%"></i><i style="--bar-height:76%"></i><i style="--bar-height:61%"></i><i style="--bar-height:47%"></i><i style="--bar-height:65%"></i><i style="--bar-height:80%"></i><i style="--bar-height:56%"></i><i style="--bar-height:70%"></i><i style="--bar-height:52%"></i><i style="--bar-height:63%"></i><i style="--bar-height:43%"></i>
+            </div>
+            <div class="monitor-legend"><span>ESTADO DOS EVENTOS</span><span>WEBHOOKS · RUNNERS · TLS</span></div>
+            <div class="monitor-metrics"><div><span>Grupo de runners</span><strong>SAUDÁVEL</strong></div><div><span>Fila de webhooks</span><strong>99,9%</strong></div><div><span>Certificados TLS</span><strong>SEM ALERTAS</strong></div></div>
+          </div>
+          <span class="hero-demo-label">PRÉ-VISUALIZAÇÃO DE DEMONSTRAÇÃO · SEM DADOS EM TEMPO REAL</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="telemetry" id="telemetry">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="section-kicker">Telemetria ativa / estado do serviço</span>
+          <h2>Uma visão de todo o ecossistema RegByte.</h2>
+          <p>Consulte as verificações dos serviços Care para código, operações na nuvem, equipamento e assistência local.</p>
+        </div>
+        <p class="telemetry-note"><span class="status-dot"></span> O estado apresentado é uma demonstração; não existe ligação a um sistema de monitorização em tempo real.</p>
+        <div class="telemetry-grid">
+          <button class="telemetry-card" type="button" data-telemetry="hub">
+            <span class="telemetry-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M7.5 15.5c-3.4 1.1-3.4-2-4.8-2.4m9.6 4.3v-3.1a2.7 2.7 0 0 0-.7-2c2.4-.2 4.9-1.2 4.9-5.3a4.2 4.2 0 0 0-1.1-2.9 3.9 3.9 0 0 0-.1-2.9s-1-.3-3.1 1.1a10.7 10.7 0 0 0-5.7 0C4.4 1 3.4 1.2 3.4 1.2a3.9 3.9 0 0 0-.1 2.9 4.2 4.2 0 0 0-1.1 2.9c0 4.1 2.5 5.1 4.9 5.3a2.7 2.7 0 0 0-.7 2.1v3"/></svg></span>
+            <span class="telemetry-content"><strong>Repositórios e API Git da RegByte Hub</strong><span><i class="status-dot"></i> Operacional</span></span>
+          </button>
+          <button class="telemetry-card" type="button" data-telemetry="runners">
+            <span class="telemetry-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 5-5 5 5 5m6-10 5 5-5 5m-2-12-2 14"/></svg></span>
+            <span class="telemetry-content"><strong>Automação na nuvem e runners CI</strong><span><i class="status-dot"></i> Operacional</span></span>
+          </button>
+          <button class="telemetry-card" type="button" data-telemetry="warehouse">
+            <span class="telemetry-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2.5 17.5h15M4 17.5v-10L10 3l6 4.5v10M7.5 17.5V12h5v5.5M7 8h.01M13 8h.01"/></svg></span>
+            <span class="telemetry-content"><strong>Equipamento e gestão de garantias no armazém</strong><span><i class="status-dot"></i> Operacional</span></span>
+          </button>
+          <button class="telemetry-card" type="button" data-telemetry="kiosks">
+            <span class="telemetry-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 8h16l-1.5-5h-13L2 8Zm1 0v9h14V8M7 17v-5h6v5M5 10h.01m10 0h.01"/></svg></span>
+            <span class="telemetry-content"><strong>Pontos de assistência em cibercafés parceiros</strong><span><i class="status-dot"></i> Operacional</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tiers-section" id="support-tiers">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="section-kicker">Níveis de escalonamento / SLAs-alvo</span>
+          <h2>De respostas rápidas à equipa central de engenharia.</h2>
+          <p>Os pedidos são encaminhados para as equipas certas, com prazos de resposta definidos. São objetivos de serviço, não garantias de resolução.</p>
+        </div>
+        <div class="tier-grid">
+          <article class="tier-card">
+            <div class="tier-top"><span class="tier-number">NÍVEL 00 / AUTOASSISTÊNCIA</span><span class="tier-target">OBJETIVO · IMEDIATO · 24/7</span></div>
+            <h3>Autoassistência e diagnóstico por IA</h3>
+            <p>O assistente interativo, os guias de configuração pesquisáveis e as verificações automáticas ajudam a resolver problemas comuns a qualquer hora.</p>
+            <div class="tier-services"><span>Guias</span><span>Diagnóstico</span><span>Sempre disponível</span></div>
+            <span class="tier-marker">COMECE AQUI · SEMPRE DISPONÍVEL</span>
+          </article>
+          <article class="tier-card">
+            <div class="tier-top"><span class="tier-number">NÍVEL 01 / APOIO INICIAL</span><span class="tier-target">PRIMEIRA RESPOSTA · &lt; 2 H</span></div>
+            <h3>Equipa de apoio inicial</h3>
+            <p>Assistência para recuperação de contas, permissões de repositórios, acompanhamento de encomendas, registo de garantias e configurações habituais.</p>
+            <div class="tier-services"><span>Contas</span><span>Encomendas</span><span>Garantias</span></div>
+            <span class="tier-marker">PRIORIDADE NORMAL</span>
+          </article>
+          <article class="tier-card">
+            <div class="tier-top"><span class="tier-number">NÍVEL 02 / ESPECIALISTAS</span><span class="tier-target">INCIDENTE CRÍTICO · &lt; 30 MIN</span></div>
+            <h3>Especialistas técnicos</h3>
+            <p>Triagem prioritária de indisponibilidade de servidores, falhas nos runners de automação, configuração de DNS e redes e diagnóstico de equipamento.</p>
+            <div class="tier-services"><span>Incidentes críticos</span><span>Infraestrutura</span><span>Equipamento</span></div>
+            <span class="tier-marker">TRIAGEM PRIORITÁRIA · 24/7</span>
+          </article>
+          <article class="tier-card">
+            <div class="tier-top"><span class="tier-number">NÍVEL 03 / ENGENHARIA</span><span class="tier-target">OBJETIVO DE RESOLUÇÃO · &lt; 24 H</span></div>
+            <h3>Escalonamento para a equipa central de engenharia</h3>
+            <p>Problemas complexos da plataforma e defeitos de equipamento são encaminhados diretamente para as equipas de engenharia da RegByte Hub ou Craft.</p>
+            <div class="tier-services"><span>Engenharia Hub</span><span>Engenharia Craft</span><span>Escalonamento</span></div>
+            <span class="tier-marker">PROBLEMAS COMPLEXOS / SISTÉMICOS</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="warranty-kiosks">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="section-kicker">Telemetria proativa / assistência híbrida</span>
+          <h2>Assistência onde quer que trabalhe.</h2>
+          <p>Antecipe problemas, proteja o seu equipamento e escolha o canal de assistência mais conveniente.</p>
+        </div>
+        <div class="capability-grid">
+          <article class="capability-card">
+            <span class="capability-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 10h3l2-6 4 12 2-6h5"/><circle cx="10" cy="10" r="8"/></svg></span>
+            <h3>Telemetria ativa e alertas antecipados</h3>
+            <p>A monitorização contínua acompanha a carga dos servidores, o estado dos webhooks e a validade dos certificados SSL, para que os técnicos detetem anomalias antes de afetarem a operação.</p>
+          </article>
+          <article class="capability-card">
+            <span class="capability-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="m10 2 6 2.6v4.5c0 3.6-2.6 6.2-6 8-3.4-1.8-6-4.4-6-8V4.6L10 2Z"/><path d="m7.2 9.5 1.9 1.9 3.8-4"/></svg></span>
+            <h3>Garantia de equipamento e substituição rápida</h3>
+            <p>Garantia direta e processos simplificados de substituição para computadores portáteis, estações de trabalho, mini-servidores e equipamento de rede adquirido na <strong>RegByte Craft</strong>.</p>
+          </article>
+          <article class="capability-card">
+            <span class="capability-icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 8h16l-1.5-5h-13L2 8Zm1 0v9h14V8M7 17v-5h6v5"/></svg></span>
+            <h3>Pontos de assistência presencial em cibercafés</h3>
+            <p>Os balcões locais permitem entregar equipamento, realizar diagnósticos presenciais ou levantar substituições ao abrigo da garantia, sem atrasos de envio.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="kiosk-section" id="kiosk-booking">
+      <div class="wrap">
+        <div class="kiosk-panel">
+          <div class="kiosk-info">
+            <span class="section-kicker">ASSISTÊNCIA LOCAL / PRESENCIAL</span>
+            <h3>Marque uma visita a um cibercafé.</h3>
+            <p>Procure um ponto parceiro por zona ou cidade, escolha uma hora para o diagnóstico e pré-visualize o pedido de marcação.</p>
+            <div class="kiosk-demo-note">DIRETÓRIO DE DEMONSTRAÇÃO · PONTOS E HORÁRIOS DE EXEMPLO · NÃO É CRIADA UMA MARCAÇÃO REAL</div>
+          </div>
+          <div class="kiosk-booking">
+            <label class="kiosk-search" aria-label="Filtrar pontos de assistência parceiros">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.7"/><path d="m10.5 10.5 3.2 3.2"/></svg>
+              <input id="kiosk-search" type="search" aria-label="Filtrar pontos por zona ou cidade" placeholder="Filtrar por zona ou cidade..." autocomplete="off">
+            </label>
+            <div class="kiosk-list" id="kiosk-list" role="group" aria-label="Selecionar um ponto de assistência"></div>
+            <form class="booking-form" id="booking-form">
+              <label>Nome<input name="name" autocomplete="name" required placeholder="Ana Silva"></label>
+              <label>Endereço de e-mail<input name="email" type="email" autocomplete="email" required placeholder="ana@empresa.pt"></label>
+              <label>Data da visita<input name="date" type="date" required></label>
+              <label>Hora disponível<select name="time" required><option value="">Selecione primeiro um local</option></select></label>
+              <div class="full"><button class="button button-primary" type="submit">Pré-visualizar marcação presencial <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h10M8 3l5 5-5 5"/></svg></button></div>
+              <p class="booking-message full" id="booking-message" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section plans-section" id="care-plans">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="section-kicker">Proteção em todas as etapas</span>
+          <h2>Escolha o nível de assistência adequado.</h2>
+          <p>Comece com a cobertura incluída, adicione apoio prioritário ou adapte a assistência à sua infraestrutura.</p>
+        </div>
+        <div class="plan-grid">
+          <article class="plan-card">
+            <span class="section-kicker">INCLUÍDO</span>
+            <h3>Care Essencial</h3>
+            <p class="plan-subtitle">Incluído em todas as contas gratuitas RegByte Hub e nas compras de equipamento RegByte Craft.</p>
+            <div class="plan-included">INCLUÍDO NA CONTA / EQUIPAMENTO</div>
+            <ul class="plan-features">
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 8 3 3 7-7"/></svg>Ferramentas de autoassistência e guias de configuração (Nível 0)</li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 8 3 3 7-7"/></svg>Pedidos ao abrigo da garantia normal do equipamento</li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 8 3 3 7-7"/></svg>Acesso à equipa de apoio inicial (Nível 1)</li>
+            </ul>
+            <button class="button button-ghost" type="button" data-open-request data-request-category="Acesso à conta">Abrir pedido de assistência</button>
+          </article>
+          <article class="plan-card featured">
+            <span class="plan-badge">ASSISTÊNCIA PRIORITÁRIA</span>
+            <span class="section-kicker">PARA EQUIPAS EM CRESCIMENTO</span>
+            <h3>Care Pro 24/7</h3>
+            <p class="plan-subtitle">Pensado para equipas em crescimento, serviços permanentes e responsáveis por servidores autoalojados.</p>
+            <div class="plan-included">PROATIVO · PRIORITÁRIO · HUMANO</div>
+            <ul class="plan-features">
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 8 3 3 7-7"/></svg>Alertas proativos de disponibilidade e telemetria</li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 8 3 3 7-7"/></svg>Triagem prioritária por especialistas (Nível 2) em incidentes críticos</li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 8 3 3 7-7"/></svg>Gestão prioritária da substituição de equipamento</li>
+            </ul>
+            <button class="button button-primary" type="button" data-open-request data-request-category="Nuvem/código Hub">Falar com a Care Pro</button>
+          </article>
+          <article class="plan-card">
+            <span class="section-kicker">OPERAÇÕES PERSONALIZADAS</span>
+            <h3>Care Empresarial para Infraestruturas</h3>
+            <p class="plan-subtitle">Cobertura adaptada a implementações com vários servidores e frotas de equipamento empresarial.</p>
+            <div class="plan-included">COBERTURA PERSONALIZADA / DESENHO DE SLA</div>
+            <ul class="plan-features">
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 8 3 3 7-7"/></svg>Prazos SLA personalizados e encaminhamento dedicado</li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 8 3 3 7-7"/></svg>Planeamento de manutenção programada do equipamento</li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 8 3 3 7-7"/></svg>Análises de cobertura da infraestrutura e da frota</li>
+            </ul>
+            <button class="button button-ghost" type="button" data-open-request data-request-category="Nuvem/código Hub">Falar sobre cobertura empresarial</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ecosystem">
+      <div class="wrap">
+        <div class="ecosystem-banner">
+          <div class="ecosystem-side">
+            <span class="section-kicker">REGBYTE HUB · CÓDIGO E NUVEM</span>
+            <h3>Implemente na RegByte Hub.</h3>
+            <p>Aloje repositórios e fluxos de trabalho automatizados com monitorização ativa da infraestrutura pela RegByte Care.</p>
+            <a class="ecosystem-link" href="hub.html">Explorar RegByte Hub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+          </div>
+          <div class="ecosystem-divider" aria-hidden="true"></div>
+          <div class="ecosystem-side">
+            <span class="section-kicker">REGBYTE CRAFT · EQUIPAMENTO</span>
+            <h3>Equipe-se com a RegByte Craft.</h3>
+            <p>Associe estações de trabalho e mini-servidores testados no armazém à proteção alargada da RegByte Care.</p>
+            <a class="ecosystem-link" href="craft.html">Comprar na RegByte Craft <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8h10M8 3l5 5-5 5"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand"><img class="brand-logo" src="./RegByte_ Shining Through the Digital Future.png" alt="RegByte"><p>Operações permanentes, assistência técnica e garantias para o ecossistema RegByte. Uma empresa RegByte (R&amp;B).</p></div>
+        <div><h3 class="footer-title">Assistência</h3><nav class="footer-links" aria-label="Ligações de assistência"><a href="#support-tiers">Níveis de assistência</a><a href="#warranty-kiosks">Política de garantia</a><a href="#telemetry">Estado dos sistemas</a><a href="#kiosk-booking">Pontos de assistência</a></nav></div>
+        <div><h3 class="footer-title">Precisa de ajuda?</h3><nav class="footer-links" aria-label="Ajuda"><a href="#" data-open-ticket>Acompanhar pedido</a><a href="#" data-open-request>Abrir pedido</a><a href="#care-plans">Planos Care</a></nav></div>
+        <div><h3 class="footer-title">Divisões RegByte</h3><nav class="footer-links" aria-label="Divisões RegByte"><a href="index.html">RegByte Group</a><a href="hub.html">RegByte Hub</a><a href="craft.html">RegByte Craft</a><a href="care.html">RegByte Care</a></nav></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 RegByte Care</span><span>PROATIVA · HUMANA · SEMPRE DISPONÍVEL</span></div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="care-dialog-overlay" aria-hidden="true">
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1">
+      <div class="dialog-head">
+        <div><span class="dialog-kicker" id="dialog-kicker">REGBYTE CARE</span><h2 id="dialog-title">Assistência</h2></div>
+        <button class="dialog-close" type="button" aria-label="Fechar janela"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
+      </div>
+      <div id="dialog-content"></div>
+    </section>
+  </div>
+
+  <div class="ticket-backdrop" id="ticket-backdrop" aria-hidden="true">
+    <aside class="ticket-drawer" role="dialog" aria-modal="true" aria-labelledby="ticket-title" tabindex="-1">
+      <header class="ticket-head"><div><h2 id="ticket-title">Acompanhar um pedido de assistência</h2><p>Consulta de pedido / portal de demonstração</p></div><button class="dialog-close" type="button" data-close-ticket aria-label="Fechar consulta do pedido"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 4 8 8m0-8-8 8"/></svg></button></header>
+      <div class="ticket-body">
+        <p class="dialog-copy">Introduza um ID de demonstração para consultar o estado simulado e as notas do técnico. Esta consulta não está ligada a um sistema de assistência real.</p>
+        <form class="ticket-form" id="ticket-form"><input name="ticket" required aria-label="ID do pedido" placeholder="ex.: RB-4092" autocomplete="off"><button class="button button-primary" type="submit">Acompanhar pedido</button></form>
+        <p class="ticket-samples">IDS DE DEMONSTRAÇÃO · RB-4092 · RB-5318 · RB-1847</p>
+        <section class="ticket-result" id="ticket-result" aria-live="polite">
+          <div class="ticket-result-top"><h3 id="ticket-summary"></h3><span class="ticket-result-id" id="ticket-id"></span></div>
+          <span class="ticket-status" id="ticket-status"></span>
+          <p class="ticket-note" id="ticket-note"></p>
+          <div class="ticket-update" id="ticket-update"></div>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const dialogOverlay = document.getElementById("care-dialog-overlay");
+      const dialog = dialogOverlay.querySelector(".dialog");
+      const dialogTitle = document.getElementById("dialog-title");
+      const dialogKicker = document.getElementById("dialog-kicker");
+      const dialogContent = document.getElementById("dialog-content");
+      const dialogClose = dialogOverlay.querySelector(".dialog-close");
+      const ticketBackdrop = document.getElementById("ticket-backdrop");
+      const ticketDrawer = ticketBackdrop.querySelector(".ticket-drawer");
+      const ticketClose = ticketBackdrop.querySelector("[data-close-ticket]");
+      const navigation = document.getElementById("care-navigation");
+      const menuToggle = document.querySelector(".menu-toggle");
+      let previousFocus = null;
+      let selectedKiosk = null;
+
+      const telemetryDetails = {
+        hub: ["Repositórios e API Git da Hub", "Disponibilidade dos repositórios, estado da API Git e verificações de entrega de webhooks.", "Pré-visualização operacional · verificações da API, acesso aos repositórios e resposta dos webhooks"],
+        runners: ["Automação na nuvem e runners CI", "Disponibilidade dos runners, estado da fila e sinais de execução dos fluxos de trabalho.", "Pré-visualização operacional · grupo de runners, fila de compilações e estado da automação"],
+        warehouse: ["Equipamento e gestão de garantias no armazém", "Receção de pedidos de garantia Craft, encaminhamento de substituições e etapas de expedição do armazém.", "Pré-visualização operacional · pedidos de garantia, diagnóstico e encaminhamento de substituições"],
+        kiosks: ["Pontos de assistência em cibercafés parceiros", "Disponibilidade dos balcões, pedidos de marcação, entrega de equipamento e assistência local.", "Pré-visualização operacional · marcações, balcões parceiros e assistência local"]
+      };
+      const tickets = {
+        "RB-4092": { title: "Problema no registo de um runner Hub", status: "Em curso · Nível 2", state: "working", note: "Nota do técnico: os registos de inscrição do runner estão a ser analisados. A equipa está a verificar a ligação do webhook e o âmbito do token do runner.", update: "ÚLTIMA ATUALIZAÇÃO DE DEMONSTRAÇÃO · HÁ 14 MIN · NOVA ATUALIZAÇÃO APÓS A TRIAGEM" },
+        "RB-5318": { title: "Pedido de garantia de uma estação Craft", status: "A aguardar resposta do cliente", state: "waiting", note: "Nota do técnico: o diagnóstico inicial está concluído. Anexe o número de série solicitado para dar continuidade à análise da garantia.", update: "ÚLTIMA ATUALIZAÇÃO DE DEMONSTRAÇÃO · HÁ 42 MIN · AÇÃO DO CLIENTE NECESSÁRIA" },
+        "RB-1847": { title: "Acesso ao repositório reposto", status: "Resolvido · Nível 1", state: "resolved", note: "Nota do técnico: as permissões da equipa foram atualizadas e o acesso ao repositório foi confirmado com o requerente.", update: "RESOLVIDO NA DEMONSTRAÇÃO · DIA ÚTIL ANTERIOR" }
+      };
+      const kiosks = [
+        { id: "central", name: "Cibercafé do Centro", neighborhood: "Centro", city: "Lisboa", address: "Rua do Mercado, 21 · ponto de demonstração", slots: ["09:30", "11:00", "13:30", "15:00"] },
+        { id: "northside", name: "Cibercafé Connect Norte", neighborhood: "Zona Norte", city: "Lisboa", address: "Praça do Cedro, 8 · ponto de demonstração", slots: ["10:00", "12:30", "14:00", "16:30"] },
+        { id: "westend", name: "Byte Lounge da Ribeira", neighborhood: "Zona Ocidental", city: "Porto", address: "Passeio do Rio, 104 · ponto de demonstração", slots: ["09:00", "11:30", "14:30", "16:00"] }
+      ];
+
+      function openDialog(heading, label, html, focusElement) {
+        previousFocus = document.activeElement;
+        dialogTitle.textContent = heading;
+        dialogKicker.textContent = label;
+        dialogContent.innerHTML = html;
+        dialogOverlay.classList.add("is-open");
+        dialogOverlay.setAttribute("aria-hidden", "false");
+        document.body.classList.add("overlay-open");
+        (focusElement || dialogClose).focus();
+      }
+
+      function slaFor(category, priority) {
+        if (priority === "critical") return { target: "Menos de 30 minutos", tier: "Especialistas técnicos — Nível 2", explanation: "Prazo-alvo para a primeira resposta a um incidente crítico. Problemas complexos da plataforma ou defeitos de equipamento podem ser encaminhados para o Nível 3, com objetivo de resolução inferior a 24 horas." };
+        if (category === "Marcação presencial num cibercafé") return { target: "Menos de 2 horas", tier: "Equipa de apoio inicial — Nível 1", explanation: "Prazo-alvo para confirmar os detalhes da marcação. Esta pré-visualização não reserva um horário real no ponto de assistência." };
+        return { target: "Menos de 2 horas", tier: "Equipa de apoio inicial — Nível 1", explanation: "Prazo-alvo para a primeira resposta a pedidos normais. Os casos complexos podem ser encaminhados para a equipa técnica adequada." };
+      }
+
+      function requestMarkup() {
+        return '<p class="dialog-copy">Descreva o problema e a urgência. Esta pré-visualização estima o nível e o prazo de resposta; não envia qualquer pedido de assistência.</p>' +
+          '<form class="request-form" id="support-request-form">' +
+          '<label>Categoria do pedido<select name="category" required><option value="Nuvem/código Hub">Nuvem/código Hub</option><option value="Garantia de equipamento Craft">Garantia de equipamento Craft</option><option value="Acesso à conta">Acesso à conta</option><option value="Marcação presencial num cibercafé">Marcação presencial num cibercafé</option></select></label>' +
+          '<label>Prioridade<select name="priority" required><option value="standard">Normal</option><option value="high">Elevada</option><option value="critical">Incidente crítico</option></select></label>' +
+          '<label class="full">Nome<input name="name" required autocomplete="name" placeholder="Ana Silva"></label>' +
+          '<label class="full">Endereço de e-mail<input name="email" type="email" required autocomplete="email" placeholder="ana@empresa.pt"></label>' +
+          '<label class="full">De que precisa?<textarea name="details" required placeholder="Indique o serviço ou dispositivo afetado e o que já tentou."></textarea></label>' +
+          '<div class="sla-preview full" id="sla-preview"></div>' +
+          '<button class="button button-primary full" type="submit">Pré-visualizar resposta de assistência</button>' +
+          '<p class="form-feedback full" id="request-feedback" role="status" aria-live="polite"></p></form>';
+      }
+
+      function updateSlaPreview(form) {
+        const estimate = slaFor(form.elements.category.value, form.elements.priority.value);
+        const preview = document.getElementById("sla-preview");
+        preview.innerHTML = '<strong>Prazo estimado: ' + estimate.target + '</strong> · ' + estimate.tier + '<br>' + estimate.explanation;
+      }
+
+      function openSupportRequest(category) {
+        openDialog("Abrir pedido de assistência", "REGBYTE CARE / PRÉ-VISUALIZAÇÃO DO PEDIDO", requestMarkup());
+        const form = document.getElementById("support-request-form");
+        if (category) form.elements.category.value = category;
+        updateSlaPreview(form);
+        form.addEventListener("change", function () { updateSlaPreview(form); });
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+          const estimate = slaFor(form.elements.category.value, form.elements.priority.value);
+          const feedback = document.getElementById("request-feedback");
+          feedback.classList.remove("error");
+          feedback.textContent = "Pré-visualização pronta: prazo-alvo da primeira resposta de " + estimate.target + " através de " + estimate.tier + ". O pedido não foi enviado nem guardado.";
+        });
+      }
+
+      document.querySelectorAll("[data-open-request]").forEach(function (button) {
+        button.addEventListener("click", function (event) {
+          if (button.tagName === "A") event.preventDefault();
+          openSupportRequest(button.dataset.requestCategory || "");
+        });
+      });
+
+      document.querySelectorAll("[data-telemetry]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          const detail = telemetryDetails[button.dataset.telemetry];
+          openDialog(detail[0], "ESTADO DO SISTEMA / DEMONSTRAÇÃO SIMULADA", '<p class="dialog-copy">' + detail[1] + '</p><div class="sla-preview"><strong><span class="status-dot"></span> ' + detail[2] + '</strong><br>A telemetria real não está ligada nesta demonstração.</div><div style="margin-top:16px"><button class="button button-ghost" type="button" data-dialog-done>Fechar detalhes do estado</button></div>');
+          dialogContent.querySelector("[data-dialog-done]").addEventListener("click", closeDialog);
+        });
+      });
+
+      function closeDialog() {
+        dialogOverlay.classList.remove("is-open");
+        dialogOverlay.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("overlay-open");
+        if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+      }
+
+      function openTicketDrawer() {
+        previousFocus = document.activeElement;
+        ticketBackdrop.classList.add("is-open");
+        ticketBackdrop.setAttribute("aria-hidden", "false");
+        document.body.classList.add("overlay-open");
+        ticketClose.focus();
+      }
+
+      function closeTicketDrawer() {
+        ticketBackdrop.classList.remove("is-open");
+        ticketBackdrop.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("overlay-open");
+        if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+      }
+
+      document.querySelectorAll("[data-open-ticket]").forEach(function (button) {
+        button.addEventListener("click", function (event) {
+          if (button.tagName === "A") event.preventDefault();
+          openTicketDrawer();
+        });
+      });
+      ticketClose.addEventListener("click", closeTicketDrawer);
+      ticketBackdrop.addEventListener("click", function (event) { if (event.target === ticketBackdrop) closeTicketDrawer(); });
+      document.getElementById("ticket-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        const id = event.currentTarget.elements.ticket.value.trim().toUpperCase();
+        const result = document.getElementById("ticket-result");
+        const record = tickets[id];
+        result.classList.add("is-visible");
+        const title = document.getElementById("ticket-summary");
+        const ticketId = document.getElementById("ticket-id");
+        const status = document.getElementById("ticket-status");
+        const note = document.getElementById("ticket-note");
+        const update = document.getElementById("ticket-update");
+        if (!record) {
+          title.textContent = "Não foi encontrado nenhum pedido de demonstração";
+          ticketId.textContent = id;
+          status.className = "ticket-status waiting";
+          status.textContent = "Consulta de demonstração · sem resultados";
+          note.textContent = "Experimente um dos IDs de demonstração indicados acima. A consulta de pedidos reais não está disponível.";
+          update.textContent = "APENAS DADOS DE DEMONSTRAÇÃO · SEM SISTEMA DE ASSISTÊNCIA REAL";
+          return;
+        }
+        title.textContent = record.title;
+        ticketId.textContent = id;
+        status.className = "ticket-status " + record.state;
+        status.textContent = record.status;
+        note.textContent = record.note;
+        update.textContent = record.update;
+      });
+
+      const kioskSearch = document.getElementById("kiosk-search");
+      const kioskList = document.getElementById("kiosk-list");
+      const timeSelect = document.querySelector('#booking-form select[name="time"]');
+      const bookingForm = document.getElementById("booking-form");
+      const bookingMessage = document.getElementById("booking-message");
+
+      function updateBookingChoices() {
+        const selected = kiosks.find(function (kiosk) { return kiosk.id === selectedKiosk; });
+        timeSelect.innerHTML = selected
+          ? '<option value="">Escolha um horário</option>' + selected.slots.map(function (slot) { return '<option value="' + slot + '">' + slot + '</option>'; }).join("")
+          : '<option value="">Selecione primeiro um ponto de assistência</option>';
+        const reserveButton = bookingForm.querySelector('button[type="submit"]');
+        reserveButton.disabled = !selected;
+        reserveButton.style.opacity = selected ? "" : ".5";
+      }
+
+      function normalizeSearch(value) {
+        return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      }
+
+      function renderKiosks() {
+        const query = normalizeSearch(kioskSearch.value.trim());
+        const matches = kiosks.filter(function (kiosk) {
+          return normalizeSearch([kiosk.name, kiosk.neighborhood, kiosk.city, kiosk.address].join(" ")).includes(query);
+        });
+        if (!matches.some(function (kiosk) { return kiosk.id === selectedKiosk; })) selectedKiosk = matches.length ? matches[0].id : null;
+        kioskList.innerHTML = matches.length ? matches.map(function (kiosk) {
+          return '<button class="kiosk-option' + (kiosk.id === selectedKiosk ? " is-selected" : "") + '" type="button" data-kiosk="' + kiosk.id + '" aria-pressed="' + (kiosk.id === selectedKiosk) + '"><strong>' + kiosk.name + '</strong><span>' + kiosk.neighborhood + ' · ' + kiosk.city + '</span><span>' + kiosk.address + '</span></button>';
+        }).join("") : '<div class="kiosk-empty">Não foram encontrados pontos de demonstração nessa zona.</div>';
+        updateBookingChoices();
+      }
+
+      kioskSearch.addEventListener("input", renderKiosks);
+      kioskList.addEventListener("click", function (event) {
+        const button = event.target.closest("[data-kiosk]");
+        if (!button) return;
+        selectedKiosk = button.dataset.kiosk;
+        bookingMessage.textContent = "";
+        renderKiosks();
+      });
+      bookingForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!bookingForm.reportValidity()) return;
+        const kiosk = kiosks.find(function (item) { return item.id === selectedKiosk; });
+        if (!kiosk) {
+          bookingMessage.classList.add("error");
+          bookingMessage.textContent = "Selecione um ponto de assistência antes de pré-visualizar a marcação.";
+          return;
+        }
+        bookingMessage.classList.remove("error");
+        const selectedDate = new Date(bookingForm.elements.date.value + "T12:00:00");
+        const formattedDate = new Intl.DateTimeFormat("pt-PT", { dateStyle: "long" }).format(selectedDate);
+        bookingMessage.textContent = "Pré-visualização de marcação: " + kiosk.name + " · " + formattedDate + " às " + bookingForm.elements.time.value + ". Não foi efetuada qualquer reserva real.";
+      });
+
+      const dateInput = bookingForm.elements.date;
+      const localToday = new Date();
+      dateInput.min = new Date(localToday.getTime() - localToday.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+      renderKiosks();
+
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener("click", function () {
+          if (link.closest("#care-navigation")) {
+            navigation.classList.remove("is-open");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Abrir navegação de assistência");
+          }
+        });
+      });
+
+      menuToggle.addEventListener("click", function () {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Abrir navegação de assistência" : "Fechar navegação de assistência");
+        navigation.classList.toggle("is-open", !isOpen);
+      });
+
+      dialogClose.addEventListener("click", closeDialog);
+      dialogOverlay.addEventListener("click", function (event) { if (event.target === dialogOverlay) closeDialog(); });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          if (dialogOverlay.classList.contains("is-open")) closeDialog();
+          if (ticketBackdrop.classList.contains("is-open")) closeTicketDrawer();
+        }
+        if (event.key === "Tab" && dialogOverlay.classList.contains("is-open")) {
+          const focusable = dialog.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href]');
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        }
+        if (event.key === "Tab" && ticketBackdrop.classList.contains("is-open")) {
+          const focusable = ticketDrawer.querySelectorAll('button:not([disabled]),input:not([disabled]),a[href]');
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        }
+      });
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reducedMotion && "IntersectionObserver" in window) {
+        const revealItems = Array.from(document.querySelectorAll(".section-heading,.telemetry-card,.tier-card,.capability-card,.kiosk-panel,.plan-card,.ecosystem-banner"));
+        revealItems.forEach(function (item, index) {
+          item.classList.add("reveal");
+          item.style.setProperty("--reveal-delay", (index % 4) * 55 + "ms");
+        });
+        document.body.classList.add("motion-ready");
+        const observer = new IntersectionObserver(function (entries, currentObserver) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: .12, rootMargin: "0px 0px -24px 0px" });
+        revealItems.forEach(function (item) { observer.observe(item); });
+        window.addEventListener("scroll", function () {
+          revealItems.forEach(function (item) {
+            if (item.getBoundingClientRect().top < window.innerHeight) {
+              item.classList.add("is-visible");
+              observer.unobserve(item);
+            }
+          });
+        }, { passive: true });
+      }
+    }());
+  </script>
+</body>
+</html>
